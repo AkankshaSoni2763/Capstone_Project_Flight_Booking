@@ -1,0 +1,116 @@
+.page {
+  font-family: Arial;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.header {
+  background: #7C3AED;
+  color: white;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+}
+
+.body {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.success {
+  background: green;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.error { color: red; }
+
+.ticket-print {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.ticket-print h2 {
+  color: #7C3AED;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+td:first-child {
+  color: #888;
+  width: 40%;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 10px;
+  background: #7C3AED;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.buttons button:hover {
+  background: #5B21B6;
+}
+
+/* ✅ Hide buttons and header when printing */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  app-navbar {
+    display: none !important;
+  }
+
+  .page {
+    background: white !important;
+    min-height: auto !important;
+  }
+
+  .body {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .ticket-print {
+    border: none !important;
+    padding: 5px !important;
+  }
+
+  table {
+    page-break-inside: avoid !important;
+    width: 100% !important;
+  }
+
+  html, body {
+    height: auto !important;
+  }
+}

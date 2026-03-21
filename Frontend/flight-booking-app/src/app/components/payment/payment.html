@@ -1,0 +1,149 @@
+<div class="page">
+
+  <div class="header">🔒 Secure Payment</div>
+
+  <div class="body">
+
+    <!-- Booking Summary -->
+    <div class="card" *ngIf="booking && !isSuccess">
+      <h4>Booking Summary</h4>
+
+      <div class="row-item">
+        <span>Route</span>
+        <span>{{ booking.source }} → {{ booking.destination }}</span>
+      </div>
+      <div class="row-item">
+        <span>Date</span>
+        <span>{{ booking.travelDate }}</span>
+      </div>
+      <div class="row-item">
+        <span>Booking ID</span>
+        <span>#{{ booking.bookingId }}</span>
+      </div>
+      <div class="row-item total">
+        <span>Total Amount</span>
+        <span class="amount">Rs. {{ booking.amount }}</span>
+      </div>
+    </div>
+
+    <!-- Payment Method Selection -->
+    <div class="card" *ngIf="!isSuccess">
+      <h4>Choose Payment Method</h4>
+
+      <div class="method-row">
+
+        <div class="method-box"
+             [class.active]="selectedMethod === 'UPI'"
+             (click)="selectMethod('UPI')">
+          <input type="radio" name="method"
+                 [checked]="selectedMethod === 'UPI'"
+                 (change)="selectMethod('UPI')">
+          <span>📱 UPI</span>
+        </div>
+
+        <div class="method-box"
+             [class.active]="selectedMethod === 'DEBIT'"
+             (click)="selectMethod('DEBIT')">
+          <input type="radio" name="method"
+                 [checked]="selectedMethod === 'DEBIT'"
+                 (change)="selectMethod('DEBIT')">
+          <span>💳 Debit Card</span>
+        </div>
+
+        <div class="method-box"
+             [class.active]="selectedMethod === 'CREDIT'"
+             (click)="selectMethod('CREDIT')">
+          <input type="radio" name="method"
+                 [checked]="selectedMethod === 'CREDIT'"
+                 (change)="selectMethod('CREDIT')">
+          <span>💰 Credit Card</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- UPI Form -->
+    <div class="card" *ngIf="!isSuccess && selectedMethod === 'UPI'">
+      <h4>UPI Payment</h4>
+
+      <div class="field">
+        <label>UPI ID</label>
+        <input type="text"
+               [(ngModel)]="upiId"
+               placeholder="yourname@paytm">
+        <small class="red" *ngIf="submitted && !upiId">* UPI ID is required</small>
+      </div>
+
+      <!-- Red error box - shows when payment fails -->
+      <div class="error-box" *ngIf="isError">
+        ❌ {{ message }}
+      </div>
+
+      <!-- <button class="pay-btn" (click)="pay()">
+        Confirm & Pay Rs. {{ booking?.amount }}
+      </button> -->
+      <!-- UPI form button - CHANGE THIS -->
+<button class="pay-btn" (click)="pay()" [disabled]="isLoading">
+  {{ isLoading ? 'Processing...' : 'Confirm & Pay Rs. ' + booking?.amount }}
+</button>
+    </div>
+
+    <!-- Debit / Credit Card Form -->
+    <div class="card" *ngIf="!isSuccess && (selectedMethod === 'DEBIT' || selectedMethod === 'CREDIT')">
+      <h4>{{ selectedMethod === 'DEBIT' ? 'Debit' : 'Credit' }} Card Details</h4>
+
+      <div class="field">
+        <label>Card Number</label>
+        <input type="text"
+               [(ngModel)]="cardNumber"
+               placeholder="1234 5678 9012 3456"
+               maxlength="16">
+        <small class="red" *ngIf="submitted && !cardNumber">* Card number is required</small>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Expiry Date</label>
+          <input type="text"
+                 [(ngModel)]="cardExpiry"
+                 placeholder="MM/YY"
+                 maxlength="5">
+          <small class="red" *ngIf="submitted && !cardExpiry">* Required</small>
+        </div>
+        <div class="field">
+          <label>CVV</label>
+          <input type="password"
+                 [(ngModel)]="cardCvv"
+                 placeholder="•••"
+                 maxlength="3">
+          <small class="red" *ngIf="submitted && !cardCvv">* Required</small>
+        </div>
+      </div>
+
+      <!-- Red error box - shows when payment fails -->
+      <div class="error-box" *ngIf="isError">
+        ❌ {{ message }}
+      </div>
+
+      <!-- <button class="pay-btn" (click)="pay()">
+        Confirm & Pay Rs. {{ booking?.amount }}
+      </button> -->
+      <!-- Card form button - CHANGE THIS -->
+<button class="pay-btn" (click)="pay()" [disabled]="isLoading">
+  {{ isLoading ? 'Processing...' : 'Confirm & Pay Rs. ' + booking?.amount }}
+</button>
+    </div>
+
+    <!-- SUCCESS Screen -->
+    <div class="success-card" *ngIf="isSuccess">
+      <div class="green-circle">✓</div>
+      <h3>Payment Successful!</h3>
+      <p>{{ message }}</p>
+      <p>Booking ID: <b>#{{ bookingId }}</b></p>
+      <button class="pay-btn" (click)="goToTicket()">
+        View & Download Ticket
+      </button>
+    </div>
+
+  </div>
+</div>

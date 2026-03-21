@@ -1,0 +1,29 @@
+<div class="page">
+
+  <div class="form-box">
+
+    <h2>Login</h2>
+    <p>Enter your details to continue</p>
+
+    <p class="error-msg" *ngIf="message && isError">{{ message }}</p>
+    <p class="success-msg" *ngIf="message && !isError">{{ message }}</p>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" placeholder="john@email.com">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password" placeholder="Enter password">
+    </div>
+
+    <button (click)="login()">Login</button>
+
+    <p class="link">
+      New here <a routerLink="/register">Register</a>
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,69 @@
+<div class="page">
+
+  <div class="header no-print">Your Ticket</div>
+
+  <div class="body">
+
+    <p *ngIf="loading">Loading...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div *ngIf="ticket">
+
+      <p class="success no-print">Booking Confirmed!</p>
+
+      <!-- This part gets printed as PDF -->
+      <div class="ticket-print" id="ticketContent">
+
+        <h2>✈ SkyFly - Flight Ticket</h2>
+        <hr>
+
+       <table>
+  <tr>
+    <td>Passenger</td>
+    <td>{{ userName }}</td>   <!-- ← ADD this row -->
+  </tr>
+  <tr>
+    <td>Ticket No</td>
+    <td>{{ ticket.ticketNumber }}</td>
+  </tr>
+  <tr>
+    <td>Flight</td>
+    <td>{{ ticket.flightNumber }}</td>
+  </tr>
+  <tr>
+    <td>From</td>
+    <td>{{ ticket.source }}</td>
+  </tr>
+  <tr>
+    <td>To</td>
+    <td>{{ ticket.destination }}</td>
+  </tr>
+  <tr>
+    <td>Date</td>
+    <td>{{ ticket.travelDate }}</td>
+  </tr>
+  <tr>
+    <td>Amount</td>
+    <td>Rs. {{ ticket.amount }}</td>
+  </tr>
+  <tr>
+    <td>Status</td>
+    <td>{{ ticket.paymentStatus }}</td>
+  </tr>
+</table>
+
+
+        <hr>
+        <p>Thank you for flying with SkyFly!</p>
+
+      </div>
+
+      <div class="buttons no-print">
+        <button (click)="downloadPdf()">Download PDF</button>
+        <button (click)="goHome()">Go to Home</button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

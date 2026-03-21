@@ -1,0 +1,16 @@
+<nav class="navbar ">
+  <div class="nav-left">
+    <a routerLink="/home">✈ SkyFly</a>
+  </div>
+
+  <div class="nav-right">
+
+    <span *ngIf="user">Hello, {{ user.name }}</span>
+
+    <a routerLink="/login" *ngIf="!user">Login</a>
+    <a routerLink="/register" *ngIf="!user">Register</a>
+
+    <button *ngIf="user" (click)="logout()">Logout</button>
+
+  </div>
+</nav>

@@ -1,0 +1,115 @@
+<div class="page">
+
+  <div class="header">
+    <button (click)="back()">← Back</button>
+    <span>{{ source }} → {{ destination }} | {{ travelDate }}</span>
+  </div>
+
+  <div class="main">
+
+    <p *ngIf="loading">Loading flights...</p>
+    <p class="error" *ngIf="!loading && error">{{ error }}</p>
+
+    <div class="content" *ngIf="!loading && !error">
+
+      <!-- Filter Panel -->
+      <div class="filter-panel">
+        <div class="filter-top">
+          <b>Filters</b>
+          <button class="clear-btn" (click)="clearFilters()">Clear All</button>
+        </div>
+
+        <div class="filter-section">
+          <p class="filter-label">Sort By</p>
+          <label>
+            <input type="radio" name="sort" value="price"
+                   [checked]="sortBy==='price'"
+                   (change)="sortFlights('price')"> Price
+          </label>
+          <br>
+          <label>
+            <input type="radio" name="sort" value="seats"
+                   [checked]="sortBy==='seats'"
+                   (change)="sortFlights('seats')"> Seats
+          </label>
+        </div>
+
+        <!-- ✅ Airline Filter - INSIDE filter-panel -->
+        <div class="filter-section">
+          <p class="filter-label">Airlines</p>
+          <label *ngFor="let airline of airlines" class="airline-check">
+            <input type="checkbox"
+                   [checked]="selectedAirlines.includes(airline)"
+                   (change)="toggleAirline(airline)">
+            {{ airline }}
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <p class="filter-label">Max Price: Rs. {{ maxPrice }}</p>
+          <input type="range" min="1000" max="20000" step="500"
+                 [(ngModel)]="maxPrice"
+                 (input)="applyFilters()"
+                 class="slider">
+        </div>
+      </div>
+
+      <!-- Flight List -->
+      <div class="flight-list">
+
+        <p class="count">{{ flights.length }} flight(s) found</p>
+        <p *ngIf="flights.length === 0">No flights match filters.</p>
+
+        <div class="flight-card" *ngFor="let f of flights">
+
+          <!-- ✅ Airline with Logo -->
+          <div class="col-airline">
+            <img [src]="f.airlineLogo"
+                 [alt]="f.aircraftName"
+                 class="airline-logo"
+                 onerror="this.style.display='none'">
+            <div class="airline">{{ f.aircraftName }}</div>
+            <div class="fnum">{{ f.flightNumber }}</div>
+          </div>
+
+          <!-- Time + Route -->
+          <div class="col-route">
+            <div class="route-row">
+
+              <div class="time-block">
+                <div class="time">{{ f.departureTime || '--:--' }}</div>
+                <div class="city">{{ f.source }}</div>
+              </div>
+
+              <div class="duration">
+                <div class="dur-time">
+                  {{ getDuration(f.departureTime, f.arrivalTime) }}
+                </div>
+                <div class="dur-line">——————</div>
+                <div class="dur-stop">Non stop</div>
+              </div>
+
+              <div class="time-block">
+                <div class="time">{{ f.arrivalTime || '--:--' }}</div>
+                <div class="city">{{ f.destination }}</div>
+              </div>
+
+            </div>
+            <div class="seats-text">{{ f.availableSeats }} seats left</div>
+          </div>
+
+          <!-- Price + Book -->
+          <div class="col-price">
+            <div class="price">Rs. {{ f.finalPrice }}</div>
+            <div class="per">per adult</div>
+            <button (click)="book(f)">Book</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

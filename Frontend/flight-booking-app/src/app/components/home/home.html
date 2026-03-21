@@ -1,0 +1,71 @@
+<div class="home-page">
+
+  <div class="hero">
+    <h1>Where will you fly next?</h1>
+    <p>Search and book flights easily</p>
+  </div>
+
+  <div class="search-box">
+
+    <h4>Search Flights</h4>
+
+    <div class="row">
+
+      <div class="col">
+        <label>From</label>
+        <div class="input-wrap">
+          <input type="text"
+                 [(ngModel)]="source"
+                 (ngModelChange)="onFromType()"
+                 placeholder="Enter city"
+                 autocomplete="off">
+          <div class="drop" *ngIf="fromList.length > 0">
+            <div *ngFor="let a of fromList"
+                 class="drop-item"
+                 (click)="pickFrom(a)">
+              {{ a.city }} ({{ a.code }})
+            </div>
+          </div>
+        </div>
+        <small class="red" *ngIf="submitted && !source">* From city is required</small>
+      </div>
+
+      <div class="swap-col">
+        <button (click)="swap()">⇄</button>
+      </div>
+
+      <div class="col">
+        <label>To</label>
+        <div class="input-wrap">
+          <input type="text"
+                 [(ngModel)]="destination"
+                 (ngModelChange)="onToType()"
+                 placeholder="Enter city"
+                 autocomplete="off">
+          <div class="drop" *ngIf="toList.length > 0">
+            <div *ngFor="let a of toList"
+                 class="drop-item"
+                 (click)="pickTo(a)">
+              {{ a.city }} ({{ a.code }})
+            </div>
+          </div>
+        </div>
+        <small class="red" *ngIf="submitted && !destination">* To city is required</small>
+      </div>
+
+      <div class="col">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="date">
+        <small class="red" *ngIf="submitted && !date">* Date is required</small>
+      </div>
+
+      <div class="col">
+        <label>&nbsp;</label>
+        <button class="search-btn" (click)="search()">Search</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

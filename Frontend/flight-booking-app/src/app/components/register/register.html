@@ -1,0 +1,86 @@
+<div class="page">
+
+  <div class="left">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800" alt="flight">
+    <div class="overlay">
+      <h1>Your Journey Starts Here.</h1>
+      <p>Book with confidence. Fly with SkyFly.</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="form-box">
+
+      <h2>Create Account</h2>
+      <p>Fill in your details to register</p>
+
+      <!-- ✅ Big success box like the image -->
+      <div class="success-box" *ngIf="message && !isError">
+        <div class="success-icon">✓</div>
+        <div class="success-text">
+          <b>Registration Successful!</b>
+          <p>Redirecting to login page...</p>
+        </div>
+      </div>
+
+      <!-- Red error -->
+      <p class="error-msg" *ngIf="message && isError">{{ message }}</p>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text"
+               [(ngModel)]="name"
+               placeholder="John Doe">
+        <small class="red" *ngIf="submitted && !name.trim()">
+          * Name is required
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email"
+               [(ngModel)]="email"
+               placeholder="john@email.com">
+        <small class="red" *ngIf="submitted && !email.trim()">
+          * Email is required
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="password-wrap">
+          <input [type]="showPassword ? 'text' : 'password'"
+                 [(ngModel)]="password"
+                 placeholder="Min 6 characters">
+
+          <span class="eye" (click)="togglePassword()" *ngIf="!showPassword">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+
+          <span class="eye" (click)="togglePassword()" *ngIf="showPassword">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </span>
+
+        </div>
+        <small class="red" *ngIf="submitted && password.length < 6">
+          * Min 6 characters required
+        </small>
+      </div>
+
+      <button (click)="register()">Register</button>
+
+      <p class="link">
+        Already have account? <a routerLink="/login">Login</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
