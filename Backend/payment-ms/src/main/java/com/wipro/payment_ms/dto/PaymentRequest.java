@@ -10,4 +10,6 @@ public class PaymentRequest {
     private String paymentMode;
     private String cardNumber;
     private String cardExpiry;
+    
+    private String upiId;   
 }

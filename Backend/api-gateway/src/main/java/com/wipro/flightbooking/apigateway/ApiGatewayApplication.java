@@ -1,4 +1,4 @@
-package com.wipro.flightbooking.api_gateway;
+package com.wipro.flightbooking.apigateway;
 
 import org.springframework.boot.SpringApplication;
 

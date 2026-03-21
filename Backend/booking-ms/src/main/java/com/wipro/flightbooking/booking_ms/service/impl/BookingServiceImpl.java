@@ -1,6 +1,7 @@
 package com.wipro.flightbooking.booking_ms.service.impl;
 
 import com.wipro.flightbooking.booking_ms.dto.*;
+
 import com.wipro.flightbooking.booking_ms.entity.Booking;
 import com.wipro.flightbooking.booking_ms.entity.Ticket;
 import com.wipro.flightbooking.booking_ms.repository.BookingRepo;
@@ -136,24 +137,29 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public TicketResponse getTicketByBookingId(Long bookingId) {
-        Optional<Ticket> optional = ticketRepo.findByBookingId(bookingId);
-        if (optional.isPresent()) {
-            Ticket ticket = optional.get();
-            TicketResponse response = new TicketResponse();
-            response.setTicketId(ticket.getId());
-            response.setTicketNumber(ticket.getTicketNumber());
-            response.setBookingId(ticket.getBookingId());
-            response.setUserId(ticket.getUserId());
-            response.setFlightNumber(ticket.getFlightNumber());
-            response.setSource(ticket.getSource());
-            response.setDestination(ticket.getDestination());
-            response.setTravelDate(ticket.getTravelDate());
-            response.setAmount(ticket.getAmount());
-            response.setPaymentStatus(ticket.getPaymentStatus());
-            response.setGeneratedAt(ticket.getGeneratedAt());
-            return response;
+
+        List<Ticket> tickets = ticketRepo.findByBookingId(bookingId);
+
+        if (tickets.isEmpty()) {
+            return null;
         }
-        return null;
+
+        // Get latest ticket
+        Ticket ticket = tickets.get(tickets.size() - 1);
+
+        TicketResponse response = new TicketResponse();
+        response.setTicketId(ticket.getId());
+        response.setTicketNumber(ticket.getTicketNumber());
+        response.setBookingId(ticket.getBookingId());
+        response.setUserId(ticket.getUserId());
+        response.setFlightNumber(ticket.getFlightNumber());
+        response.setSource(ticket.getSource());
+        response.setDestination(ticket.getDestination());
+        response.setTravelDate(ticket.getTravelDate());
+        response.setAmount(ticket.getAmount());
+        response.setPaymentStatus(ticket.getPaymentStatus());
+        response.setGeneratedAt(ticket.getGeneratedAt());
+        return response;
     }
 
     private BookingResponse mapToResponse(Booking booking) {

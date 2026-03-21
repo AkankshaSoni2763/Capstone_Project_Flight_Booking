@@ -39,4 +39,14 @@ public class Flight {
 
     @Column(name = "booked_seats")
     private int bookedSeats;
+    
+    
+    @Column(name = "departure_time")
+    private String departureTime;
+
+    @Column(name = "arrival_time")  
+    private String arrivalTime;
+    
+    @Column(name = "airline_logo")
+    private String airlineLogo;
 }

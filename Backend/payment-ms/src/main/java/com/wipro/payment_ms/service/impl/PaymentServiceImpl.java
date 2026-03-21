@@ -25,7 +25,6 @@ public class PaymentServiceImpl implements PaymentService {
     @Autowired
     private PaymentRepo paymentRepo;
 
-    // Kafka directly here - no separate class needed
     @Autowired
     private KafkaTemplate<String, String> kafkaTemplate;
 
@@ -40,54 +39,79 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setPaymentMode(request.getPaymentMode());
         payment.setPaidAt(LocalDateTime.now());
 
+        // ✅ Simple validation check
         String validationError = validatePayment(request);
 
         if (validationError != null) {
+            // FAILED
             payment.setPaymentStatus(AppConstant.STATUS_FAILED);
             payment.setCardNumber(maskCardNumber(request.getCardNumber()));
             paymentRepo.save(payment);
 
-            // Publish FAILED to Kafka directly here
             String resultMessage = request.getBookingId() + "," + AppConstant.STATUS_FAILED;
             kafkaTemplate.send("payment-result", resultMessage);
-            logger.info("Payment FAILED published to Kafka for booking: {}", request.getBookingId());
+            logger.info("Payment FAILED for booking: {}", request.getBookingId());
 
             return mapToResponse(payment, "Payment failed. " + validationError);
         }
 
+        // SUCCESS
         payment.setPaymentStatus(AppConstant.STATUS_SUCCESS);
         payment.setCardNumber(maskCardNumber(request.getCardNumber()));
         Payment saved = paymentRepo.save(payment);
 
-        // Publish SUCCESS to Kafka directly here
         String resultMessage = request.getBookingId() + "," + AppConstant.STATUS_SUCCESS;
         kafkaTemplate.send("payment-result", resultMessage);
-        logger.info("Payment SUCCESS published to Kafka for booking: {}", request.getBookingId());
+        logger.info("Payment SUCCESS for booking: {}", request.getBookingId());
 
         return mapToResponse(saved, "Payment successful.");
     }
 
+    // ✅ THIS IS THE ONLY METHOD YOU NEED TO CHANGE
     private String validatePayment(PaymentRequest request) {
-        if (request.getCardNumber() == null ||
-                request.getCardNumber().replaceAll("\\s", "").length() != 16) {
-            return "Card number must be 16 digits.";
-        }
-        if (request.getCardExpiry() == null || !isExpiryValid(request.getCardExpiry())) {
-            return "Card expiry date is invalid or expired.";
-        }
+
+        String mode = request.getPaymentMode();
+
+        // Check amount first - same for all modes
         if (request.getAmount() == null || request.getAmount() <= 0) {
             return "Invalid payment amount.";
         }
-        return null;
+
+        // UPI validation
+        if ("UPI".equals(mode)) {
+            if (request.getUpiId() == null || request.getUpiId().isEmpty()) {
+                return "UPI ID is required.";
+            }
+            if (!request.getUpiId().contains("@")) {
+                return "UPI ID must contain @. Example: name@paytm";
+            }
+            return null; // UPI is valid
+        }
+
+        // DEBIT or CREDIT card validation
+        if ("DEBIT".equals(mode) || "CREDIT".equals(mode)) {
+            if (request.getCardNumber() == null ||
+                request.getCardNumber().replaceAll("\\s", "").length() != 16) {
+                return "Card number must be 16 digits.";
+            }
+            if (request.getCardExpiry() == null || !isExpiryValid(request.getCardExpiry())) {
+                return "Card expiry date is invalid or expired.";
+            }
+            return null; // Card is valid
+        }
+
+        // Unknown payment mode
+        return "Invalid payment mode selected.";
     }
 
     private boolean isExpiryValid(String expiry) {
         try {
-            String[] parts  = expiry.split("/");
-            int month       = Integer.parseInt(parts[0]);
-            int year        = Integer.parseInt("20" + parts[1]);
-            int currentYear = LocalDateTime.now().getYear();
+            String[] parts   = expiry.split("/");
+            int month        = Integer.parseInt(parts[0]);
+            int year         = Integer.parseInt("20" + parts[1]);
+            int currentYear  = LocalDateTime.now().getYear();
             int currentMonth = LocalDateTime.now().getMonthValue();
+
             if (year > currentYear) return true;
             if (year == currentYear && month >= currentMonth) return true;
             return false;

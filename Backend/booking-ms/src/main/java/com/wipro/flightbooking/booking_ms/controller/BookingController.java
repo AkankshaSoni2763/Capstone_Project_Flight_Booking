@@ -19,6 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/bookings")
+
 @Tag(name = "Booking Controller", description = "Flight search and booking management")
 public class BookingController {
 

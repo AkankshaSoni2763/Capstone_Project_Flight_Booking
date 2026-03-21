@@ -13,4 +13,7 @@ public class FlightSearchResponse {
     private LocalDate travelDate;
     private int availableSeats;
     private Double finalPrice;
+    private String departureTime;
+    private String arrivalTime;
+    private String airlineLogo;
 }

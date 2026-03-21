@@ -27,7 +27,7 @@ public class UserReadServiceImpl implements UserReadService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    // Kafka: auto sync when user registers in USER-MS-W
+    // Kafka: auto sync 
     @KafkaListener(topics = "user-registered", groupId = "user-read-group")
     public void consumeUserRegistered(String message) {
         logger.info("Kafka received: {}", message);

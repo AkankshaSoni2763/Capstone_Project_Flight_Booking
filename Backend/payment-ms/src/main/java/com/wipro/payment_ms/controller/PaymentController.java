@@ -31,15 +31,24 @@ public class PaymentController {
         @ApiResponse(responseCode = "200", description = "Payment processed successfully"),
         @ApiResponse(responseCode = "400", description = "Payment failed")
     })
+//    @PostMapping("/process")
+//    public ResponseEntity<PaymentResponse> processPayment(
+//            @RequestBody PaymentRequest request) {
+//        logger.info("Payment request received for booking: {}", request.getBookingId());
+//        PaymentResponse response = paymentService.processPayment(request);
+//        if (response.getPaymentStatus().equals("SUCCESS")) {
+//            return ResponseEntity.ok(response);
+//        }
+//        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+//    }
+    
     @PostMapping("/process")
-    public ResponseEntity<PaymentResponse> processPayment(
-            @RequestBody PaymentRequest request) {
+    public ResponseEntity<PaymentResponse> processPayment(@RequestBody PaymentRequest request) {
         logger.info("Payment request received for booking: {}", request.getBookingId());
         PaymentResponse response = paymentService.processPayment(request);
-        if (response.getPaymentStatus().equals("SUCCESS")) {
-            return ResponseEntity.ok(response);
-        }
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+
+        // ✅ Always return 200 - let frontend read paymentStatus field
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "Get payment by ID")

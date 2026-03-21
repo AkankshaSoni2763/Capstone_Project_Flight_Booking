@@ -72,8 +72,15 @@ public class FlightServiceImpl implements FlightService {
         Double price = calculateDynamicPrice(flight, request);
         response.setFinalPrice(price);
 
+        response.setDepartureTime(flight.getDepartureTime());  
+        response.setArrivalTime(flight.getArrivalTime());  
+        
+        response.setAirlineLogo(flight.getAirlineLogo());
+        
+        
         return response;
     }
+
 
     private Double calculateDynamicPrice(Flight flight, FlightSearchRequest request) {
         Double price = flight.getBasePrice();
